@@ -1708,7 +1708,7 @@ void COutput::SetAD9958Value(unsigned int DDSNr, double UnscaledValue, double dV
 		ControlMessageBox("COutput::SetAD9958Value  : unknown channel");
 		return;
 	}
-	if ((Type < 0) || (Type > 9)) {
+	if ((Type < 0) || (Type > 11)) {
 		ControlMessageBox("COutput::SetAD9958Value  : unknown type");
 		return;
 	}
@@ -1732,13 +1732,16 @@ void COutput::SetAD9958Value(unsigned int DDSNr, double UnscaledValue, double dV
 		case 7: AD9958[DDSNr]->SetFrequencyTuningWordCh1(dValue); break;
 		case 8:AD9958[DDSNr]->SetAttenuationCh0(dValue); break;
 		case 9:AD9958[DDSNr]->SetAttenuationCh1(dValue); break;
+
+		case 10: AD9958[DDSNr]->Initialise(); break;
+		case 11: AD9958[DDSNr]->SyncIO(); break;
 		default:
 			ControlMessageBox("COutput::SetAD9958Value : unknown type");
 			return;
 		}
 	}
-	if (Type <= 9) Output->AnalogOutScaled(MultiWriteDeviceOffsetStartNr + AD9958MultiWriteDeviceNr[DDSNr] * NrMultiWriteDeviceSubPorts + Type, UnscaledValue, dValue);
-	else if (Type <= 8) Output->DigitalOutScaled(MultiWriteDeviceOffsetStartNr + AD9958MultiWriteDeviceNr[DDSNr] * NrMultiWriteDeviceSubPorts + Type, UnscaledValue > 0.5, dValue > 0.5);
+	if (Type <= 11) Output->AnalogOutScaled(MultiWriteDeviceOffsetStartNr + AD9958MultiWriteDeviceNr[DDSNr] * NrMultiWriteDeviceSubPorts + Type, UnscaledValue, dValue);
+	else if (Type <= 10) Output->DigitalOutScaled(MultiWriteDeviceOffsetStartNr + AD9958MultiWriteDeviceNr[DDSNr] * NrMultiWriteDeviceSubPorts + Type, UnscaledValue > 0.5, dValue > 0.5);
 	else ControlMessageBox(" COutput::SetAD9958Value : unknown type");
 }
 

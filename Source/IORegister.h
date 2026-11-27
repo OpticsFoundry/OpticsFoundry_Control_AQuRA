@@ -137,6 +137,8 @@ extern void SetFrequencyTuningWordCh1DDSAD9858(unsigned int DDSNumber, double Fr
 
 extern void SetAttenuationCh0DDSAD9858(unsigned int DDSNumber, double Attenuation);
 extern void SetAttenuationCh1DDSAD9858(unsigned int DDSNumber, double Attenuation);
+extern void InitialiseDDSAD9858(unsigned int DDSNumber, double Nothing);
+extern void SyncIODDSAD9858(unsigned int DDSNumber, double Nothing);
 
 extern void SetAttenuationDDSAD9852(unsigned int DDSNumber, double Attenuation);
 extern void SetIntensityDDSAD9852(unsigned int DDSNumber, double Intensity);

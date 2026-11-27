@@ -1079,6 +1079,22 @@ bool CUserIOItemAD9958::AssembleIOList() {
 		(Description + " Phase Ch1").c_str(),
 		"",
 		Help.c_str()+ ChannelNumberString, 0, 360, BlockManualControl, Color);
+
+	//Just in case reprogramming of the phase only works with init, FS prepared the following: (2026 11 27)
+/*	IOList->RegisterAnalogOutputStdFunction(
+		std::bind(&CUserIOItemAD9958::Initialise, this, std::placeholders::_1),
+		("Initialise" + Name).c_str(),
+		(Description + "").c_str(),
+		"",
+		Help.c_str() + ChannelNumberString, 0, 360, BlockManualControl, Color);
+	IOList->RegisterAnalogOutputStdFunction(
+		std::bind(&CUserIOItemAD9958::SyncIO, this, std::placeholders::_1),
+		("SyncIO" + Name).c_str(),
+		(Description + "").c_str(),
+		"",
+		Help.c_str() + ChannelNumberString, 0, 360, BlockManualControl, Color);
+		*/
+
 	IOList->AddStatic("");
 
 	return true;
@@ -1211,4 +1227,12 @@ void CUserIOItemAD9958::SetAttenuationCh0(double Attenuation) {
 
 void CUserIOItemAD9958::SetAttenuationCh1(double Attenuation) {
 	SetAttenuationCh1DDSAD9858(MyChannelNr, Attenuation);
+}
+
+void CUserIOItemAD9958::Initialise(double Attenuation) {
+	InitialiseDDSAD9858(MyChannelNr, Attenuation);
+}
+
+void CUserIOItemAD9958::SyncIO(double Attenuation) {
+	SyncIODDSAD9858(MyChannelNr, Attenuation);
 }

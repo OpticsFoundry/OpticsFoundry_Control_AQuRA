@@ -256,6 +256,8 @@ public:
 	void SetPhaseCh1(double Phase);
 	void SetAttenuationCh0(double Attenuation);
 	void SetAttenuationCh1(double Attenuation);
+	void Initialise(double Attenuation);
+	void SyncIO(double Attenuation);
 };
 
 #endif // !defined(AFX_CUserIOConfig_H__62B3A5A2_1A72_4250_AE33_88DFAEC82E3E__INCLUDED_)

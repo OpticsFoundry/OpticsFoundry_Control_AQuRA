@@ -856,6 +856,14 @@ void SetAttenuationCh1DDSAD9858(unsigned int DDSNumber, double Attenuation) {
 	Output->SetAD9958Value(DDSNumber, Attenuation, Attenuation, 9);
 }
 
+void InitialiseDDSAD9858(unsigned int DDSNumber, double Nothing) {
+	Output->SetAD9958Value(DDSNumber, 0, 0, 10);
+}
+
+void SyncIODDSAD9858(unsigned int DDSNumber, double Nothing) {
+	Output->SetAD9958Value(DDSNumber, 0, 0, 11);
+}
+
 // DDS AD9852 functions
 
 //Use this function if you want to control the DDS in a logarithmic manner, 
